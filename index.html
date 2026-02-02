@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover • Global Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+</head>
+<body>
+    
+<nav class="header-nav">
+    <div class="nav-container">
+        <div class="logo">Discover</div>
+        <div class="nav-stats">
+            <div class="stat-item">
+                <div class="stat-value">360</div>
+                <div class="stat-label">Post</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">160k</div>
+                <div class="stat-label">Follower</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">140k</div>
+                <div class="stat-label">Following</div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="main-content">
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <div class="section-title">
+                <i class="fas fa-cog icon"></i> View Mode
+            </div>
+            <div class="controls-container">
+                <select id="viewMode" class="view-select">
+                    <option value="country">Country Details</option>
+                    <option value="map">Map Section</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="section-title">
+                <i class="fas fa-search icon"></i> Search Country
+            </div>
+            <div class="controls-container">
+                <input type="text" id="searchInput" placeholder="Search country...">
+                <button class="search-btn" onclick="searchCountry()">
+                    <i class="fas fa-search icon"></i> Search
+                </button>
+                <button id="locBtn">
+                    <i class="fas fa-location-arrow icon"></i> Get My Country
+                </button>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="section-title">
+                <i class="fas fa-history icon"></i> Recent Search
+            </div>
+            <ul class="recent-searches" id="recentSearches">
+                <li>Pakistan</li>
+                <li>India</li>
+                <li>China</li>
+                <li>Iran</li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="cards-area" id="cards">
+        <div class="hero-card">
+            <div class="hero-content">
+                <div class="hero-header">
+                    <div>
+                        <h1 class="hero-title">Global Explorer</h1>
+                        <p class="hero-subtitle">Discover countries around the world</p>
+                    </div>
+                </div>
+                
+                <div class="divider"></div>
+                
+                <div style="text-align: center; padding: 2rem 1rem;">
+                    <i class="fas fa-globe-americas" style="font-size: 2.5rem; color: var(--accent-primary); margin-bottom: 1rem;"></i>
+                    <h3 style="margin-bottom: 0.75rem;">Your Story</h3>
+                    <p style="color: var(--text-secondary); max-width: 400px; margin: 0 auto 1.5rem;">
+                        Discover adventure in patagonia's peaks or serenity provence's @hamlets - arrival
+                    </p>
+                    <button class="search-btn" onclick="fetchCountryDetails('France')" style="width: 100%; max-width: 200px; margin: 0 auto;">
+                        <i class="fas fa-play icon"></i> Start Exploring
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
